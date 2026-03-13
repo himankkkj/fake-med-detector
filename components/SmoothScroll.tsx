@@ -12,7 +12,6 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
             wheelMultiplier: 0.9,
             touchMultiplier: 1.5,
             syncTouch: false, // Disabled to resolve scroll issues
-            syncPointer: false, // Disabled to resolve scroll issues
         });
 
         const handleStop = () => lenis.stop();
