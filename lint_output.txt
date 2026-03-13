@@ -1,0 +1,251 @@
+﻿node.exe : [{"filePath":"C:\\Users\\Himank Joshi\\On
+eDrive\\Desktop\\medcheck\\frontend\\components\\Nav
+bar.tsx","messages":[{"ruleId":"@typescript-eslint/n
+o-unused-vars","severity":2,"message":"'AnimatePrese
+nce' is defined but never used.","line":4,"column":1
+8,"nodeType":"Identifier","messageId":"unusedVar","e
+ndLine":4,"endColumn":33,"suggestions":[{"messageId"
+:"removeUnusedVar","data":{"varName":"AnimatePresenc
+e"},"fix":{"range":[67,84],"text":""},"desc":"Remove
+ unused variable \"AnimatePresence\"."}]}],"suppress
+edMessages":[],"errorCount":1,"fatalErrorCount":0,"w
+arningCount":0,"fixableErrorCount":0,"fixableWarning
+Count":0,"source":"'use client';\r\n\r\nimport { 
+useState } from 'react';\r\nimport { motion, 
+AnimatePresence } from 'framer-motion';\r\nimport 
+Link from 'next/link';\r\n\r\nconst navLinks = 
+[\r\n    { label: 'Technology', href: '#technology' 
+},\r\n    { label: 'How It Works', href: 
+'#how-it-works' },\r\n    { label: 'Live Scan', 
+href: '#live-scan' },\r\n    { label: 'Hardware', 
+href: '#hardware' },\r\n];\r\n\r\nexport default 
+function Navbar() {\r\n    const [hoveredIndex, 
+setHoveredIndex] = useState<number | 
+null>(null);\r\n\r\n    return (\r\n        <div 
+className=\"fixed top-[24px] left-1/2 
+-translate-x-1/2 z-50 w-[92%] max-w-[1100px]\">\r\n 
+           {/* === OUTER PILL CONTAINER === */}\r\n 
+           <motion.nav\r\n                
+initial={{ y: -20, opacity: 0 }}\r\n                
+animate={{ y: 0, opacity: 1 }}\r\n                
+transition={{ duration: 0.6, ease: 'easeOut' }}\r\n 
+               className=\"max-w-[1100px] mx-auto 
+px-6 py-3 flex items-center justify-between 
+rounded-full\"\r\n                style={{\r\n      
+              background: 'rgba(10, 15, 30, 
+0.65)',\r\n                    backdropFilter: 
+'blur(16px)',\r\n                    
+WebkitBackdropFilter: 'blur(16px)',\r\n             
+       border: '1px solid rgba(255, 255, 255, 
+0.08)',\r\n                    boxShadow: '0 8px 
+32px rgba(0,0,0,0.4), 0 0 20px 
+rgba(6,182,212,0.08)',\r\n                }}\r\n    
+        >\r\n                {/* LEFT: Logo */}\r\n 
+               <Link href=\"/\" className=\"flex 
+items-center gap-2 group shrink-0\">\r\n            
+        <div className=\"w-[28px] h-[28px] 
+bg-[#06B6D4] rounded-[8px] flex items-center 
+justify-center 
+shadow-[0_0_12px_rgba(6,182,212,0.4)] 
+group-hover:shadow-[0_0_16px_rgba(6,182,212,0.6)] 
+transition-shadow\">\r\n                        
+<svg className=\"text-[#020617] w-[18px] h-[18px]\" 
+fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 
+24 24\">\r\n                            <path 
+strokeLinecap=\"round\" strokeLinejoin=\"round\" 
+strokeWidth={2.5} d=\"M9 12l2 2 
+4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 
+11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 
+3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 
+0-1.042-.133-2.052-.382-3.016z\" />\r\n             
+           </svg>\r\n                    </div>\r\n 
+                   <span className=\"text-[16px] 
+font-display font-bold tracking-tight 
+text-white\">MedCheck</span>\r\n                
+</Link>\r\n\r\n                {/* CENTER: Inner 
+Navigation Pill */}\r\n                <div\r\n     
+               className=\"hidden md:flex 
+items-center gap-1 px-2 py-[4px] rounded-full 
+relative\"\r\n                    style={{\r\n      
+                  background: 'rgba(255, 255, 255, 
+0.04)',\r\n                        border: '1px 
+solid rgba(255, 255, 255, 0.08)',\r\n               
+     }}\r\n                    onMouseLeave={() => 
+setHoveredIndex(null)}\r\n                >\r\n     
+               {navLinks.map((link, index) => (\r\n 
+                       <Link\r\n                    
+        key={link.label}\r\n                        
+    href={link.href}\r\n                            
+className=\"relative px-4 py-[5px] text-[13px] 
+font-body font-medium text-[#94A3B8] 
+hover:text-white transition-colors duration-200 
+whitespace-nowrap z-10 rounded-full\"\r\n           
+                 onMouseEnter={() => 
+setHoveredIndex(index)}\r\n                        
+>\r\n                            
+{link.label}\r\n\r\n                            {/* 
+Sliding pill highlight */}\r\n                      
+      {hoveredIndex === index && (\r\n              
+                  <motion.div\r\n                   
+                 layoutId=\"nav-highlight\"\r\n     
+                               className=\"absolute 
+inset-0 rounded-full -z-10\"\r\n                    
+                style={{\r\n                        
+                background: 'rgba(255, 255, 255, 
+0.08)',\r\n                                        
+boxShadow: '0 0 8px rgba(56, 189, 248, 0.06)',\r\n  
+                                  }}\r\n            
+                        transition={{\r\n           
+                             type: 'spring',\r\n    
+                                    stiffness: 
+400,\r\n                                        
+damping: 30,\r\n                                    
+}}\r\n                                />\r\n        
+                    )}\r\n                        
+</Link>\r\n                    ))}\r\n              
+  </div>\r\n\r\n                {/* RIGHT: CTA 
+Button (outside the inner pill) */}\r\n             
+   <motion.button\r\n                    
+whileHover={{ y: -1 }}\r\n                    
+whileTap={{ scale: 0.97 }}\r\n                    
+className=\"shrink-0 px-5 py-[7px] text-[13px] 
+font-body font-semibold text-white bg-[#2563EB] 
+hover:bg-[#1D4ED8] rounded-full 
+shadow-[0_0_12px_rgba(37,99,235,0.5)] 
+transition-all\"\r\n                >\r\n           
+         Start Scan\r\n                
+</motion.button>\r\n            </motion.nav>\r\n   
+     </div>\r\n    );\r\n}\r\n","usedDeprecatedRules
+":[]},{"filePath":"C:\\Users\\Himank Joshi\\OneDrive
+\\Desktop\\medcheck\\frontend\\components\\marketing
+\\Navbar.tsx","messages":[{"ruleId":"@typescript-esl
+int/no-unused-vars","severity":2,"message":"'Animate
+Presence' is defined but never used.","line":4,"colu
+mn":18,"nodeType":"Identifier","messageId":"unusedVa
+r","endLine":4,"endColumn":33,"suggestions":[{"messa
+geId":"removeUnusedVar","data":{"varName":"AnimatePr
+esence"},"fix":{"range":[67,84],"text":""},"desc":"R
+emove unused variable \"AnimatePresence\"."}]}],"sup
+pressedMessages":[],"errorCount":1,"fatalErrorCount"
+:0,"warningCount":0,"fixableErrorCount":0,"fixableWa
+rningCount":0,"source":"'use client';\r\n\r\nimport 
+{ useState } from 'react';\r\nimport { motion, 
+AnimatePresence } from 'framer-motion';\r\nimport 
+Link from 'next/link';\r\n\r\nconst navLinks = 
+[\r\n    { label: 'Technology', href: '#technology' 
+},\r\n    { label: 'How It Works', href: 
+'#how-it-works' },\r\n    { label: 'Live Scan', 
+href: '#live-scan' },\r\n    { label: 'Hardware', 
+href: '#hardware' },\r\n];\r\n\r\nexport default 
+function Navbar() {\r\n    const [hoveredIndex, 
+setHoveredIndex] = useState<number | 
+null>(null);\r\n\r\n    return (\r\n        <div 
+className=\"fixed top-[24px] left-1/2 
+-translate-x-1/2 z-50 w-[92%] max-w-[1100px]\">\r\n 
+           {/* === OUTER PILL CONTAINER === */}\r\n 
+           <motion.nav\r\n                
+initial={{ y: -20, opacity: 0 }}\r\n                
+animate={{ y: 0, opacity: 1 }}\r\n                
+transition={{ duration: 0.6, ease: 'easeOut' }}\r\n 
+               className=\"max-w-[1100px] mx-auto 
+px-6 py-3 flex items-center justify-between 
+rounded-full\"\r\n                style={{\r\n      
+              background: 'rgba(10, 15, 30, 
+0.65)',\r\n                    backdropFilter: 
+'blur(16px)',\r\n                    
+WebkitBackdropFilter: 'blur(16px)',\r\n             
+       border: '1px solid rgba(255, 255, 255, 
+0.08)',\r\n                    boxShadow: '0 8px 
+32px rgba(0,0,0,0.4), 0 0 20px 
+rgba(6,182,212,0.08)',\r\n                }}\r\n    
+        >\r\n                {/* LEFT: Logo */}\r\n 
+               <Link href=\"/\" className=\"flex 
+items-center gap-2 group shrink-0\">\r\n            
+        <div className=\"w-[28px] h-[28px] 
+bg-[#06B6D4] rounded-[8px] flex items-center 
+justify-center 
+shadow-[0_0_12px_rgba(6,182,212,0.4)] 
+group-hover:shadow-[0_0_16px_rgba(6,182,212,0.6)] 
+transition-shadow\">\r\n                        
+<svg className=\"text-[#020617] w-[18px] h-[18px]\" 
+fill=\"none\" stroke=\"currentColor\" viewBox=\"0 0 
+24 24\">\r\n                            <path 
+strokeLinecap=\"round\" strokeLinejoin=\"round\" 
+strokeWidth={2.5} d=\"M9 12l2 2 
+4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 
+11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 
+3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 
+0-1.042-.133-2.052-.382-3.016z\" />\r\n             
+           </svg>\r\n                    </div>\r\n 
+                   <span className=\"text-[16px] 
+font-display font-bold tracking-tight 
+text-white\">MedCheck</span>\r\n                
+</Link>\r\n\r\n                {/* CENTER: Inner 
+Navigation Pill */}\r\n                <div\r\n     
+               className=\"hidden md:flex 
+items-center gap-1 px-2 py-[4px] rounded-full 
+relative\"\r\n                    style={{\r\n      
+                  background: 'rgba(255, 255, 255, 
+0.04)',\r\n                        border: '1px 
+solid rgba(255, 255, 255, 0.08)',\r\n               
+     }}\r\n                    onMouseLeave={() => 
+setHoveredIndex(null)}\r\n                >\r\n     
+               {navLinks.map((link, index) => (\r\n 
+                       <Link\r\n                    
+        key={link.label}\r\n                        
+    href={link.href}\r\n                            
+className=\"relative px-4 py-[5px] text-[13px] 
+font-body font-medium text-[#94A3B8] 
+hover:text-white transition-colors duration-200 
+whitespace-nowrap z-10 rounded-full\"\r\n           
+                 onMouseEnter={() => 
+setHoveredIndex(index)}\r\n                        
+>\r\n                            
+{link.label}\r\n\r\n                            {/* 
+Sliding pill highlight */}\r\n                      
+      {hoveredIndex === index && (\r\n              
+                  <motion.div\r\n                   
+                 layoutId=\"nav-highlight\"\r\n     
+                               className=\"absolute 
+inset-0 rounded-full -z-10\"\r\n                    
+                style={{\r\n                        
+                background: 'rgba(255, 255, 255, 
+0.08)',\r\n                                        
+boxShadow: '0 0 8px rgba(56, 189, 248, 0.06)',\r\n  
+                                  }}\r\n            
+                        transition={{\r\n           
+                             type: 'spring',\r\n    
+                                    stiffness: 
+400,\r\n                                        
+damping: 30,\r\n                                    
+}}\r\n                                />\r\n        
+                    )}\r\n                        
+</Link>\r\n                    ))}\r\n              
+  </div>\r\n\r\n                {/* RIGHT: CTA 
+Button (outside the inner pill) */}\r\n             
+   <motion.button\r\n                    
+whileHover={{ y: -1 }}\r\n                    
+whileTap={{ scale: 0.97 }}\r\n                    
+className=\"shrink-0 px-5 py-[7px] text-[13px] 
+font-body font-semibold text-white bg-[#2563EB] 
+hover:bg-[#1D4ED8] rounded-full 
+shadow-[0_0_12px_rgba(37,99,235,0.5)] 
+transition-all\"\r\n                >\r\n           
+         Start Scan\r\n                
+</motion.button>\r\n            </motion.nav>\r\n   
+     </div>\r\n    
+);\r\n}\r\n","usedDeprecatedRules":[]}]
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([{"fil 
+   ePath":"C...atedRules":[]}]:String) [], RemoteE  
+  xception
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+info  - Need to disable some ESLint rules? Learn 
+more here: https://nextjs.org/docs/basic-features/es
+lint#disabling-rules

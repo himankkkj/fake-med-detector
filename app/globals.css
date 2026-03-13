@@ -3,25 +3,66 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Design Tokens from design-system.md */
+  --color-primary: #2563EB;
+  --color-accent: #06B6D4;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+
+  --bg-dark-start: #020617;
+  --bg-dark-end: #0F172A;
+
+  --dashboard-bg: #F9FAFB;
+  --card-bg: #FFFFFF;
+
+  --background: #020617;
+  --foreground: #F9FAFB;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto !important; /* Force vertical scroll */
+  scrollbar-width: auto !important; /* Ensure scrollbar is visible in Firefox */
+}
+
+/* Ensure scrollbar is visible in Webkit browsers (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  display: block !important;
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 5px;
+  border: 2px solid rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.5);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Custom Animations for Hero CTA */
+  @keyframes border-spin {
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-border-spin {
+    animation: border-spin 3s linear infinite;
   }
 }
